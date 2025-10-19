@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>GitHub Repo Search</title>
+  </head>
+  <body>
+    <main class="wrap" aria-labelledby="app-title">
+      <header>
+        <h1 id="app-title">GitHub Repository Search</h1>
+        <p class="meta">
+          Search repositories by keyword. Optionally use a personal access token to raise rate limits.
+          Do not paste secrets on shared devices.
+        </p>
+        <form id="search-form" aria-label="Search GitHub repositories">
+          <div class="controls">
+            <input id="q" type="search" placeholder="Search repositories (e.g. react, cli)" aria-label="Search query" required />
+            <label for="lang" class="sr-only" style="display:none">Language</label>
+            <select id="lang" aria-label="Language filter">
+              <option value="all">All</option>
+              <option value="JavaScript">JavaScript</option>
+              <option value="TypeScript">TypeScript</option>
+              <option value="Python">Python</option>
+              <option value="Go">Go</option>
+              <option value="Java">Java</option>
+              <option value="Rust">Rust</option>
+            </select>
+            <input id="token" type="password" placeholder="Optional: GitHub token" aria-label="GitHub personal access token (optional)" />
+          </div>
+          <div class="btns">
+            <button id="search-btn" type="submit">Search</button>
+            <button id="clear-btn" type="button">Clear</button>
+          </div>
+        </form>
+      </header>
+
+      <div id="status" role="status" aria-live="polite" class="meta"></div>
+      <div id="loader" aria-hidden="true">Loading…</div>
+
+      <section id="results" aria-live="polite" aria-relevant="additions removals"></section>
+
+      <div class="footer-row">
+        <button id="more-btn" style="display:none">Load more</button>
+        <div id="error" role="alert" class="error"></div>
+      </div>
+
+      <p class="meta tip">Built with semantic HTML, keyboard-friendly controls, and a responsive card layout.</p>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
